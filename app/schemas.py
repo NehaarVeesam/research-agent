@@ -20,7 +20,19 @@ class Finding(BaseModel):
 
 
 class ResearchReport(BaseModel):
-    """The research findings and gaps in the available evidence."""
+    """The research findings and gaps in the available evidence.
+
+    ResearchReport
+    ├── findings → list[Finding]
+    │   └── Finding
+    │       ├── claim = "PaperParse requires ScanBridge for scanned PDFs."
+    │       └── evidence → list[EvidenceReference]
+    │           └── EvidenceReference
+    │               ├── source_id = "doc_1"
+    │               └── quote = "Scanned PDFs require the optional ScanBridge OCR integration."
+    └── evidence_gaps → list[str]
+        └── "The sources do not compare OCR accuracy."
+    """
 
     model_config = ConfigDict(extra="forbid")
     findings: list[Finding]
